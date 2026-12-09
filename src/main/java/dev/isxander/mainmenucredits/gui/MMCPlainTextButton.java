@@ -41,13 +41,13 @@ public class MMCPlainTextButton extends StringWidget {
 
 	@Override
 	public void visitLines(@NonNull ActiveTextCollector output) {
-		if (isHoveredOrFocused()) {
+		if (isHovered() || isFocused()) {
 			this.setMessage(this.underlinedMessage);
 		}
 
 		super.visitLines(output);
 
-		if (isHoveredOrFocused()) {
+		if (isHovered() || isFocused()) {
 			this.setMessage(this.message);
 		}
 	}

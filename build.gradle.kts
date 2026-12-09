@@ -19,7 +19,7 @@ plugins {
 val minecraftVersion = libs.versions.minecraft.get()
 
 group = "dev.isxander"
-version = "1.4.0+$minecraftVersion"
+version = "1.4.1+$minecraftVersion"
 
 java {
     toolchain {
@@ -46,7 +46,7 @@ runs.register("neoforgeClient") {
     runType("client")
 }
 
-val minecraftVersionRange = "[26.2,)"
+val minecraftVersionRange = "[26.4,)"
 val supportedMinecraftVersions = manifests.minecraftReleasesMatching(minecraftVersionRange)
 
 manifests {
@@ -77,40 +77,6 @@ manifests {
     neoForgeModsToml(sourceSets.neoforge.get()) {
         from(common)
     }
-}
-
-val clientGameTestManifest = manifests.fabricModJson {
-    modId = "main_menu_credits_test"
-    displayName = "Main Menu Credits Test"
-    version = "1.0.0"
-    environment = CLIENT
-    entrypoint("fabric-client-gametest", "dev.isxander.mainmenucredits.test.MainMenuCreditsTest")
-}
-
-fabricApi {
-    @Suppress("UnstableApiUsage")
-    configureTests {
-        createSourceSet = true
-        modId = clientGameTestManifest.modId
-        enableGameTests = false
-        enableClientGameTests = true
-        eula = true
-    }
-}
-
-manifests.fabricModJson(sourceSets.getByName("gametest")) {
-    from(clientGameTestManifest)
-}
-
-sourceSets.named("gametest") {
-    compileClasspath += sourceSets.fabric.get().output
-    runtimeClasspath += sourceSets.fabric.get().output
-}
-configurations.named("gametestCompileClasspath") {
-    extendsFrom(configurations.named("fabricCompileClasspath"))
-}
-configurations.named("gametestRuntimeClasspath") {
-    extendsFrom(configurations.named("fabricRuntimeClasspath"))
 }
 
 tasks.withType<Jar>().configureEach {
